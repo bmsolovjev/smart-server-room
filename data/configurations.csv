@@ -1,0 +1,4 @@
+id,device,ts,payload,status,ack_ts
+db249c3e1a8c48d59379b1c15fdabed5,climate,1796487751.4331765,"{""config_id"": ""db249c3e1a8c48d59379b1c15fdabed5"", ""normal_interval_ms"": 8000, ""alarm_interval_ms"": 2000, ""threshold"": 28.0}",ACKNOWLEDGED,1796487751.8334846
+7b4601ae6aff40de9483c976e453bb8e,climate,1796487752.9218352,"{""config_id"": ""7b4601ae6aff40de9483c976e453bb8e"", ""normal_interval_ms"": 8000, ""alarm_interval_ms"": 2000, ""threshold"": 28.0}",ACKNOWLEDGED,1796487753.2048652
+27ba363b7cb3459c8bb6425bc1f77a2d,climate,1796488096.8172953,"{""config_id"": ""27ba363b7cb3459c8bb6425bc1f77a2d"", ""normal_interval_ms"": 5000, ""alarm_interval_ms"": 2000, ""threshold"": 27.0}",ACKNOWLEDGED,1796488968.9684458

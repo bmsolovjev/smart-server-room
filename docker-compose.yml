@@ -1,0 +1,59 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["/bin/sh", "/mosquitto/entrypoint.sh"]
+    ports: ["127.0.0.1:1883:1883"]
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/entrypoint.sh:/mosquitto/entrypoint.sh:ro
+      - mosquitto_auth:/mosquitto/auth
+      - mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /mosquitto/auth/passwords && kill -0 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /data/serverroom.sqlite3
+    volumes:
+      - room_data:/data
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      mosquitto: {condition: service_healthy}
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.110.0
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-metrics-data
+      - -promscrape.config=/etc/vm/scrape.yml
+      - -retentionPeriod=30d
+    volumes:
+      - vm_data:/victoria-metrics-data
+      - ./victoriametrics/scrape.yml:/etc/vm/scrape.yml:ro
+    ports: ["127.0.0.1:8428:8428"]
+    depends_on: [backend]
+  grafana:
+    image: grafana/grafana:11.5.2
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on: [victoriametrics]
+volumes:
+  mosquitto_auth:
+  mosquitto_data:
+  vm_data:
+  grafana_data:
+  room_data:

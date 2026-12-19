@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "firmware/esp32-micropython.bin"
+rfc2217ServerPort = 4001

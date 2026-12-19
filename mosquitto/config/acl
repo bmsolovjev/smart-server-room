@@ -1,0 +1,22 @@
+user backend
+topic read serverroom/+/telemetry
+topic read serverroom/+/availability
+topic read serverroom/+/state
+topic read serverroom/+/config_ack
+topic write serverroom/security/commands
+topic write serverroom/+/config
+
+pattern write serverroom/%u/telemetry
+pattern write serverroom/%u/availability
+
+user climate
+topic read serverroom/climate/config
+topic write serverroom/climate/config_ack
+
+user power
+topic read serverroom/power/config
+topic write serverroom/power/config_ack
+
+user security
+topic read serverroom/security/commands
+topic write serverroom/security/state

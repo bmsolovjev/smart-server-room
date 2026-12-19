@@ -1,0 +1,10 @@
+id,ts,payload,status,ack_ts
+97d45180561f41e69b6590c9490b99dc,1796472000.0,"{""command_id"": ""97d45180561f41e69b6590c9490b99dc"", ""fan"": false, ""alarm"": false, ""status"": ""NORMAL""}",ACKNOWLEDGED,1796472000.0
+6f38e83e741c40d1ab6a46ff7a746978,1796472040.0,"{""command_id"": ""6f38e83e741c40d1ab6a46ff7a746978"", ""fan"": false, ""alarm"": false, ""status"": ""WARNING""}",ACKNOWLEDGED,1796472040.0
+f57adffe65c04a2dbb16ede0f35a51ec,1796472044.0,"{""command_id"": ""f57adffe65c04a2dbb16ede0f35a51ec"", ""fan"": true, ""alarm"": false, ""status"": ""WARNING""}",ACKNOWLEDGED,1796472044.0
+c2273ba208694a5885ebfac18dabe4bf,1796472050.0,"{""command_id"": ""c2273ba208694a5885ebfac18dabe4bf"", ""fan"": true, ""alarm"": true, ""status"": ""CRITICAL""}",ACKNOWLEDGED,1796472050.0
+f7392433ba5440fba540b43f0a52fd26,1796472116.0,"{""command_id"": ""f7392433ba5440fba540b43f0a52fd26"", ""fan"": true, ""alarm"": false, ""status"": ""WARNING""}",ACKNOWLEDGED,1796472116.0
+6e2c361dc83242c18a016a0427c4abd7,1796472134.0,"{""command_id"": ""6e2c361dc83242c18a016a0427c4abd7"", ""fan"": true, ""alarm"": false, ""status"": ""NORMAL""}",ACKNOWLEDGED,1796472134.0
+8ca1f819cb5746fc9eb68b0f9eb4788b,1796472144.0,"{""command_id"": ""8ca1f819cb5746fc9eb68b0f9eb4788b"", ""fan"": false, ""alarm"": false, ""status"": ""NORMAL""}",ACKNOWLEDGED,1796472144.0
+79e420c490444bc4aa17863c46531513,1796472150.0,"{""command_id"": ""79e420c490444bc4aa17863c46531513"", ""fan"": false, ""alarm"": true, ""status"": ""CRITICAL""}",ACKNOWLEDGED,1796472150.0
+b31eb595dcd8455685ca119a3eab42db,1796472157.0,"{""command_id"": ""b31eb595dcd8455685ca119a3eab42db"", ""fan"": false, ""alarm"": false, ""status"": ""NORMAL""}",ACKNOWLEDGED,1796472157.0
